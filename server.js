@@ -1,10 +1,12 @@
 const express = require("express");
 
+require("dotenv").config();
+
 
 const app = express();
 
 const PORT = process.env.PORT || 3000;
-const datareturn=process.env.DATA_RETURN || "Hello from Node.js + Express";
+const p=process.env.datareturn ;
 
 // Health API
 app.get("/api/health", (req, res) => {
@@ -26,7 +28,7 @@ app.get("/api/status", (req, res) => {
 // Home API
 app.get("/", (req, res) => {
     res.json({
-        message: datareturn
+        message: p
     });
 });
 
