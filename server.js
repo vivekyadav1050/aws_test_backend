@@ -1,8 +1,10 @@
 const express = require("express");
 
+
 const app = express();
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
+const datareturn=process.env.DATA_RETURN || "Hello from Node.js + Express";
 
 // Health API
 app.get("/api/health", (req, res) => {
@@ -24,7 +26,7 @@ app.get("/api/status", (req, res) => {
 // Home API
 app.get("/", (req, res) => {
     res.json({
-        message: "Hello from Node.js + Express"
+        message: datareturn
     });
 });
 
